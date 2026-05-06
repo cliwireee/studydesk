@@ -28,9 +28,12 @@ export default function SignupPage() {
     if (pwErr) { setError(pwErr); return }
     if (password !== confirm) { setError("Passwords don't match."); return }
     setLoading(true)
-    const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth/callback` } })
+    const { error } = await supabase.auth.signUp({ email, password })
     if (error) setError(error.message)
-    else setDone(true)
+    else {
+      // redirect straight to login — email confirm disabled in Supabase
+      router.push('/auth/login')
+    }
     setLoading(false)
   }
 
